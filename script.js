@@ -45,3 +45,45 @@ copyButton.addEventListener('click', async () => {
     window.location.href = `mailto:${email}`;
   }
 });
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Barra de progreso de lectura
+const progress = document.querySelector('.scroll-progress');
+const updateProgress = () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+};
+window.addEventListener('scroll', updateProgress, { passive: true });
+updateProgress();
+
+// Etiquetas de skills en cascada
+document.querySelectorAll('.skill-card .skill-tags').forEach((group) => {
+  group.querySelectorAll('span').forEach((tag, i) => tag.style.setProperty('--i', i));
+});
+
+// Luz que sigue al cursor en las tarjetas
+document.querySelectorAll('.project-card, .skill-card, .timeline-card').forEach((card) => {
+  card.addEventListener('pointermove', (event) => {
+    const box = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${event.clientX - box.left}px`);
+    card.style.setProperty('--my', `${event.clientY - box.top}px`);
+  });
+});
+
+// Contadores de la franja de datos (solo el de proyectos)
+const counter = document.querySelectorAll('.stat strong')[2];
+if (counter && !reduceMotion) {
+  const target = Number(counter.textContent);
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, Math.max(0, (now - start) / 900));
+      counter.textContent = String(Math.round(target * t)).padStart(2, '0');
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }).observe(counter);
+}
