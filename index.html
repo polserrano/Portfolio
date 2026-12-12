@@ -3,124 +3,128 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050505">
-  <meta name="description" content="Portfolio de Pol Serrano Aromí — estudiante de DAM y técnico SMR.">
-  <title>Pol Serrano Aromí — Portfolio</title>
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="description" content="Portfolio de Pol Serrano Aromí: estudiante de DAM y técnico SMR.">
+  <title>Pol Serrano Aromí: Portfolio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <div class="noise" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb--one" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb--two" aria-hidden="true"></div>
-  <div class="grid-glow" aria-hidden="true"></div>
-  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
 
   <header class="site-header" id="site-header">
-    <nav class="nav container" aria-label="Navegación principal">
-      <a class="brand" href="#top" aria-label="Volver al inicio">
-        <span class="brand-mark">P</span>
-        <span>Pol Serrano</span>
-      </a>
+    <nav class="nav container" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.aria">
+      <a class="brand" href="#top" aria-label="Volver al inicio" data-i18n-attr="aria-label:nav.home">Pol Serrano</a>
 
       <div class="nav-links" id="nav-links">
-        <a href="#about">Sobre mí</a>
-        <a href="#projects">Proyectos</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contacto</a>
+        <a href="#about" data-i18n="nav.about">Sobre mí</a>
+        <a href="#projects" data-i18n="nav.projects">Proyectos</a>
+        <a href="#posts" data-i18n="nav.posts">Publicaciones</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#contact" data-i18n="nav.contact">Contacto</a>
       </div>
 
-      <a class="nav-cta" href="mailto:aromi.serrano.pol@gmail.com">Hablemos <span>↗</span></a>
+      <div class="nav-tools">
+        <div class="lang" id="lang">
+          <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
+            <span id="lang-current">ES</span>
+            <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="menu" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
+            <button class="lang-option" type="button" role="menuitemradio" aria-checked="true" data-lang="es" lang="es">Español</button>
+            <button class="lang-option" type="button" role="menuitemradio" aria-checked="false" data-lang="en" lang="en">English</button>
+            <button class="lang-option" type="button" role="menuitemradio" aria-checked="false" data-lang="ca" lang="ca">Català</button>
+          </div>
+        </div>
 
-      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú">
-        <span></span><span></span>
-      </button>
+        <a class="nav-cta btn btn--light" href="mailto:aromi.serrano.pol@gmail.com" data-i18n="nav.cta">Hablemos</a>
+
+        <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú" data-i18n-attr="aria-label:menu.open">
+          <span></span><span></span>
+        </button>
+      </div>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero section container" aria-labelledby="hero-title">
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="status-dot"></span> Disponible para aprender, crear y colaborar</div>
-        <p class="hero-kicker">DAM · SMR · SYSTEMS · SOFTWARE</p>
-        <h1 id="hero-title"><span>Pol Serrano</span><em>Aromí.</em></h1>
-        <p class="hero-subtitle">Estudiante de Desarrollo de Aplicaciones Multiplataforma y Técnico en Sistemas Microinformáticos y Redes.</p>
-        <p class="hero-quote">“Don't be afraid of falling, be afraid of not trying.”</p>
+      <div class="hero-copy">
+        <div class="hero-meta">
+          <p class="pill pill--status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.status">Disponible para aprender, crear y colaborar</span></p>
+          <p class="pill pill--visits"><span data-i18n="visits.before">Esta página lleva</span> <strong id="visit-count">845</strong> <span data-i18n="visits.after">visitas</span></p>
+        </div>
+        <h1 id="hero-title"><span>Pol Serrano</span> <span>Aromí<span class="stop">.</span></span></h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">Estudiante de Desarrollo de Aplicaciones Multiplataforma y Técnico en Sistemas Microinformáticos y Redes.</p>
         <div class="hero-actions">
-          <a class="button button--primary" href="#projects">Ver proyectos <span>↓</span></a>
-          <a class="button button--ghost" href="mailto:aromi.serrano.pol@gmail.com">Contacto <span>↗</span></a>
+          <a class="btn btn--light" href="#projects" data-i18n="hero.projects">Ver proyectos</a>
+          <a class="btn btn--ghost" href="mailto:aromi.serrano.pol@gmail.com" data-i18n="hero.contact">Contacto</a>
         </div>
       </div>
 
-      <div class="hero-visual reveal reveal--delay" aria-label="Foto de perfil de Pol Serrano">
-        <div class="profile-frame">
-          <div class="profile-glow"></div>
+      <div class="hero-visual">
+        <div class="portrait">
           <div class="liquid liquid--one" aria-hidden="true"></div>
           <div class="liquid liquid--two" aria-hidden="true"></div>
-          <div class="profile-image-wrap">
-            <img src="assets/profile.webp" alt="Foto de perfil de Pol Serrano" onerror="this.classList.add('missing-image')">
-            <div class="profile-fallback">
-              <span>PS</span>
-              <small>Añade tu foto en<br><b>assets/profile.webp</b></small>
+          <div class="portrait-frame">
+            <div class="portrait-image">
+              <img src="assets/profile.webp" width="324" height="399" alt="Foto de perfil de Pol Serrano" data-i18n-attr="alt:hero.photoAlt" decoding="async" fetchpriority="high">
             </div>
-          </div>
-          <div class="profile-meta">
-            <div><span class="mini-label">BASE</span><strong>Mataró, Barcelona</strong></div>
-            <div><span class="mini-label">FOCUS</span><strong>Desarrollo & sistemas</strong></div>
+            <dl class="portrait-meta">
+              <div><dt data-i18n="hero.base">Base</dt><dd>Mataró, Barcelona</dd></div>
+              <div><dt data-i18n="hero.focus">Enfoque</dt><dd data-i18n="hero.focusV">Desarrollo y sistemas</dd></div>
+            </dl>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee-track"><div><span>Java</span><span>JavaScript</span><span>Python</span><span>SQL</span><span>HTML5</span><span>CSS3</span><span>Git</span><span>GitHub</span><span>Linux</span><span>Figma</span><span>Claude</span><span>ChatGPT</span><span>Remotion</span><span>Shopify</span></div><div><span>Java</span><span>JavaScript</span><span>Python</span><span>SQL</span><span>HTML5</span><span>CSS3</span><span>Git</span><span>GitHub</span><span>Linux</span><span>Figma</span><span>Claude</span><span>ChatGPT</span><span>Remotion</span><span>Shopify</span></div></div></div>
-
-    <section class="stats container reveal" aria-label="Resumen">
-      <div class="stat"><strong>2024</strong><span>Inicio en SMR</span></div>
-      <div class="stat"><strong>2026</strong><span>Inicio en DAM</span></div>
-      <div class="stat"><strong>04</strong><span>Proyectos destacados</span></div>
-      <div class="stat"><strong>∞</strong><span>Ganas de aprender</span></div>
+    <section class="stats container reveal" aria-label="Resumen" data-i18n-attr="aria-label:stats.aria">
+      <div class="stat"><strong>2024</strong><span data-i18n="stats.1">Inicio en SMR</span></div>
+      <div class="stat"><strong>2026</strong><span data-i18n="stats.2">Inicio en DAM</span></div>
+      <div class="stat"><strong>04</strong><span data-i18n="stats.3">Proyectos destacados</span></div>
+      <div class="stat"><strong>∞</strong><span data-i18n="stats.4">Ganas de aprender</span></div>
     </section>
 
     <section class="section container section-grid" id="about" aria-labelledby="about-title">
       <div class="section-heading reveal">
-        <p class="section-index">01 / SOBRE MÍ</p>
-        <h2 id="about-title">Tecnología primero.<br><span>Curiosidad siempre.</span></h2>
+        <h2 id="about-title" data-i18n-html="about.title">Tecnología primero.<br>Curiosidad siempre.</h2>
       </div>
-      <div class="about-content reveal reveal--delay">
-        <p class="lead">👋 Hola, soy Pol.</p>
-        <p>Técnico en Sistemas Microinformáticos y Redes (SMR), con experiencia en soporte técnico, mantenimiento de equipos informáticos, administración básica de sistemas y resolución de incidencias.</p>
-        <p>Me apasiona la tecnología y disfruto aprendiendo continuamente sobre nuevas herramientas y soluciones informáticas. Mis proyectos me han ayudado a reforzar la resolución de problemas, el trabajo en equipo, la organización y la adaptación a nuevos entornos.</p>
-        <p>Actualmente estoy cursando DAM para ampliar mis conocimientos en programación y desarrollo de software, combinando mi experiencia en sistemas con el desarrollo de aplicaciones.</p>
+      <div class="about-content reveal">
+        <p class="lead" data-i18n="about.hi">Hola, soy Pol.</p>
+        <p data-i18n="about.p1">Técnico en Sistemas Microinformáticos y Redes (SMR), con experiencia en soporte técnico, mantenimiento de equipos informáticos, administración básica de sistemas y resolución de incidencias.</p>
+        <p data-i18n="about.p2">Me apasiona la tecnología y disfruto aprendiendo continuamente sobre nuevas herramientas y soluciones informáticas. Mis proyectos me han ayudado a reforzar la resolución de problemas, el trabajo en equipo, la organización y la adaptación a nuevos entornos.</p>
+        <p data-i18n="about.p3">Actualmente estoy cursando DAM para ampliar mis conocimientos en programación y desarrollo de software, combinando mi experiencia en sistemas con el desarrollo de aplicaciones.</p>
+        <blockquote class="quote">Don't be afraid of falling, be afraid of not trying.</blockquote>
       </div>
     </section>
 
     <section class="section container education" aria-labelledby="education-title">
       <div class="section-heading reveal">
-        <p class="section-index">02 / FORMACIÓN</p>
-        <h2 id="education-title">Mi camino<br><span>hasta aquí.</span></h2>
+        <h2 id="education-title" data-i18n-html="edu.title">Mi camino<br>hasta aquí.</h2>
       </div>
-      <div class="timeline reveal reveal--delay">
+      <div class="timeline reveal">
         <article class="timeline-item">
-          <div class="timeline-date">2024 — 2026</div>
+          <div class="timeline-date">2024 <span data-i18n="edu.to">a</span> 2026</div>
           <div class="timeline-dot"></div>
           <div class="timeline-card">
+            <h3 data-i18n="edu.t1.title">Sistemas Microinformáticos y Redes</h3>
             <p class="card-label">CFGM</p>
-            <h3>Sistemas Microinformáticos y Redes</h3>
             <p>Escola Pia de Mataró</p>
-            <span class="card-note">Sistemas · Hardware · Redes · Soporte</span>
+            <span class="card-note" data-i18n="edu.t1.note">Sistemas, hardware, redes y soporte</span>
           </div>
         </article>
         <article class="timeline-item">
-          <div class="timeline-date">2026 — 2028</div>
+          <div class="timeline-date">2026 <span data-i18n="edu.to">a</span> 2028</div>
           <div class="timeline-dot"></div>
           <div class="timeline-card timeline-card--active">
-            <p class="card-label">CFGS · ACTUALMENTE</p>
-            <h3>Desarrollo de Aplicaciones Multiplataforma</h3>
+            <h3 data-i18n="edu.t2.title">Desarrollo de Aplicaciones Multiplataforma</h3>
+            <p class="card-label" data-i18n="edu.t2.label">CFGS, en curso</p>
             <p>DAM</p>
-            <span class="card-note">Programación · Bases de datos · Desarrollo de software</span>
+            <span class="card-note" data-i18n="edu.t2.note">Programación, bases de datos y desarrollo de software</span>
           </div>
         </article>
       </div>
@@ -128,9 +132,8 @@
 
     <section class="section container projects" id="projects" aria-labelledby="projects-title">
       <div class="section-heading section-heading--wide reveal">
-        <p class="section-index">03 / PROYECTOS</p>
-        <h2 id="projects-title">Trabajo que puedes <span>ver.</span></h2>
-        <p class="section-intro">Una selección de proyectos de SMR y DAM: desarrollo web, prototipado de interfaces y automatización con IA.</p>
+        <h2 id="projects-title" data-i18n="projects.title">Trabajo que puedes ver.</h2>
+        <p class="section-intro" data-i18n="projects.intro">Una selección de proyectos de SMR y DAM: desarrollo web, prototipado de interfaces y automatización con IA.</p>
       </div>
 
       <div class="projects-list">
@@ -139,131 +142,118 @@
           <div class="shorts-top">
             <div class="project-body">
               <div>
-                <p class="project-label">AUTOMATIZACIÓN CON IA · VÍDEO</p>
-                <h3>Sistema de shorts de mapas</h3>
-                <p>Sistema que convierte un tema de geografía o historia en un vídeo vertical con mapa de satélite, voz, subtítulos y música, listo para Reels, Shorts o TikTok. Está pensado para hacer crecer una cuenta y llegar a monetizarla.</p>
-                <p>Partí de una plantilla de una comunidad de creadores y la monté y adapté en mi ordenador dirigiendo a la IA: panel de control, personajes, flujo de trabajo, guiones y edición.</p>
+                <h3 data-i18n="p1.title">Sistema de shorts de mapas</h3>
+                <p class="project-label" data-i18n="p1.label">Automatización con IA y vídeo</p>
+                <p data-i18n="p1.d1">Sistema que convierte un tema de geografía o historia en un vídeo vertical con mapa de satélite, voz, subtítulos y música, listo para Reels, Shorts o TikTok. Está pensado para hacer crecer una cuenta y llegar a monetizarla.</p>
+                <p data-i18n="p1.d2">Partí de una plantilla de una comunidad de creadores y la monté y adapté en mi ordenador dirigiendo a la IA: panel de control, personajes, flujo de trabajo, guiones y edición.</p>
                 <div class="tags"><span>IA</span><span>Remotion</span><span>Node.js</span><span>Reels</span><span>Shorts</span></div>
               </div>
               <dl class="shorts-figures">
-                <div><dt>Vídeos generados</dt><dd>22</dd></div>
-                <div><dt>Mejor Reel (visitas)</dt><dd>11,5 mil</dd></div>
-                <div><dt>Reel de Llívia (visitas)</dt><dd>9.208</dd></div>
+                <div><dt data-i18n="p1.f1">Vídeos generados</dt><dd>22</dd></div>
+                <div><dt data-i18n="p1.f2">Mejor Reel (reproducciones)</dt><dd data-i18n="p1.f2v">11,5 mil</dd></div>
+                <div><dt data-i18n="p1.f3">Reel de Llívia (reproducciones)</dt><dd data-i18n="p1.f3v">9.208</dd></div>
               </dl>
-              <a class="project-link" href="https://lnkd.in/p/eY6pWukb" target="_blank" rel="noreferrer">Ver publicación <span>↗</span></a>
+              <a class="project-link" href="https://lnkd.in/p/eY6pWukb" target="_blank" rel="noreferrer" data-i18n="link.post">Ver publicación</a>
             </div>
             <div class="shorts-video">
-              <video controls playsinline preload="none" poster="assets/projects/shorts/llivia.webp" aria-label="Vídeo: Llívia, un pueblo español rodeado por Francia">
+              <video controls playsinline preload="none" width="720" height="1280" poster="assets/projects/shorts/llivia.webp" aria-label="Vídeo: Llívia, un pueblo español rodeado por Francia" data-i18n-attr="aria-label:p1.video">
                 <source src="assets/projects/shorts/llivia.mp4" type="video/mp4">
               </video>
             </div>
           </div>
           <div class="shorts-gallery">
-            <figure>
-              <a href="assets/projects/shorts/resultados.webp" target="_blank" rel="noreferrer"><img src="assets/projects/shorts/resultados.webp" alt="Cinco Reels en Instagram con entre 2.267 y 11,5 mil visualizaciones" loading="lazy"></a>
-              <figcaption>Resultados en Instagram</figcaption>
-            </figure>
-            <figure>
-              <a href="assets/projects/shorts/panel.webp" target="_blank" rel="noreferrer"><img src="assets/projects/shorts/panel.webp" alt="Panel del estudio con cuatro formatos de vídeo" loading="lazy"></a>
-              <figcaption>Panel con 4 formatos</figcaption>
-            </figure>
-            <figure>
-              <a href="assets/projects/shorts/personajes.webp" target="_blank" rel="noreferrer"><img src="assets/projects/shorts/personajes.webp" alt="Biblioteca de personajes y objetos" loading="lazy"></a>
-              <figcaption>Biblioteca de 92 personajes y objetos</figcaption>
-            </figure>
-            <figure>
-              <a href="assets/projects/shorts/workflow.webp" target="_blank" rel="noreferrer"><img src="assets/projects/shorts/workflow.webp" alt="Chat con la IA montando un vídeo sobre Gambia" loading="lazy"></a>
-              <figcaption>Montaje desde el chat</figcaption>
-            </figure>
+            <a href="assets/projects/shorts/resultados.webp" target="_blank" rel="noreferrer"><img src="assets/projects/shorts/resultados.webp" width="1200" height="742" alt="Cinco Reels en Instagram con entre 2.267 y 11,5 mil reproducciones" data-i18n-attr="alt:p1.a1" loading="lazy" decoding="async"></a>
+            <a href="assets/projects/shorts/panel.webp" target="_blank" rel="noreferrer"><img src="assets/projects/shorts/panel.webp" width="800" height="900" alt="Panel del estudio con cuatro formatos de vídeo" data-i18n-attr="alt:p1.a2" loading="lazy" decoding="async"></a>
+            <a href="assets/projects/shorts/personajes.webp" target="_blank" rel="noreferrer"><img src="assets/projects/shorts/personajes.webp" width="800" height="900" alt="Biblioteca de 92 personajes y objetos" data-i18n-attr="alt:p1.a3" loading="lazy" decoding="async"></a>
+            <a href="assets/projects/shorts/workflow.webp" target="_blank" rel="noreferrer"><img src="assets/projects/shorts/workflow.webp" width="812" height="770" alt="Chat con la IA montando un vídeo sobre Gambia" data-i18n-attr="alt:p1.a4" loading="lazy" decoding="async"></a>
           </div>
         </article>
 
         <article class="project-card project-card--featured reveal">
           <div class="project-media">
-            <img src="assets/projects/web-corporativa.webp" alt="Captura del proyecto Web Corporativa" onerror="this.classList.add('missing-image')">
-            <div class="project-media-fallback"><span>02</span><small>Añade la captura en<br><b>assets/projects/web-corporativa.webp</b></small></div>
+            <img src="assets/projects/web-corporativa.webp" width="1600" height="900" alt="Captura del proyecto Web Corporativa" data-i18n-attr="alt:p2.alt" loading="lazy" decoding="async">
             <div class="project-number">02</div>
           </div>
           <div class="project-body">
             <div>
-              <p class="project-label">DESARROLLO WEB</p>
-              <h3>Web Corporativa</h3>
-              <p>Creación de una web corporativa con enfoque visual, estructura responsive y experiencia de navegación clara.</p>
+              <h3 data-i18n="p2.title">Web Corporativa</h3>
+              <p class="project-label" data-i18n="p2.label">Desarrollo web</p>
+              <p data-i18n="p2.d">Creación de una web corporativa con enfoque visual, estructura responsive y experiencia de navegación clara.</p>
               <div class="tags"><span>HTML5</span><span>CSS</span><span>JavaScript</span></div>
             </div>
-            <a class="project-link" href="https://polserrano.github.io/web-corporativa/" target="_blank" rel="noreferrer">Ver proyecto <span>↗</span></a>
+            <a class="project-link" href="https://polserrano.github.io/web-corporativa/" target="_blank" rel="noreferrer" data-i18n="link.project">Ver proyecto</a>
           </div>
         </article>
 
         <div class="project-grid">
           <article class="project-card reveal">
             <div class="project-media project-media--small">
-              <img src="assets/projects/oculus.webp" alt="Captura del prototipo de Oculus Quest en Figma" onerror="this.classList.add('missing-image')">
-              <div class="project-media-fallback"><span>03</span><small>Añade la captura en<br><b>assets/projects/oculus.webp</b></small></div>
+              <img src="assets/projects/oculus.webp" width="1600" height="812" alt="Captura del prototipo de Oculus Quest en Figma" data-i18n-attr="alt:p3.alt" loading="lazy" decoding="async">
               <div class="project-number">03</div>
             </div>
             <div class="project-body">
-              <p class="project-label">UI / UX · FIGMA</p>
-              <h3>Oculus Quest</h3>
-              <p>Prototipo de interfaz realizado en Figma, trabajando jerarquía visual, estructura y navegación.</p>
-              <div class="tags"><span>Figma</span><span>UI</span><span>UX</span></div>
-              <a class="project-link" href="https://www.figma.com/design/M4ENHjmrbp7usVrbm3p5ta/T13--P%C3%A0gina-web----Pau-C-i-Pol-S?m=auto&t=zc3KtH6Rq1FZLDQy-6" target="_blank" rel="noreferrer">Ver diseño <span>↗</span></a>
+              <div>
+                <h3>Oculus Quest</h3>
+                <p class="project-label" data-i18n="p3.label">UI/UX en Figma</p>
+                <p data-i18n="p3.d">Prototipo de interfaz realizado en Figma, trabajando jerarquía visual, estructura y navegación.</p>
+                <div class="tags"><span>Figma</span><span>UI</span><span>UX</span></div>
+              </div>
+              <a class="project-link" href="https://www.figma.com/design/M4ENHjmrbp7usVrbm3p5ta/T13--P%C3%A0gina-web----Pau-C-i-Pol-S?m=auto&amp;t=zc3KtH6Rq1FZLDQy-6" target="_blank" rel="noreferrer" data-i18n="link.design">Ver diseño</a>
             </div>
           </article>
 
-          <article class="project-card reveal reveal--delay">
+          <article class="project-card reveal">
             <div class="project-media project-media--small">
-              <img src="assets/projects/agutin-service-system.webp" alt="Captura del prototipo Agutín Service System en Figma" onerror="this.classList.add('missing-image')">
-              <div class="project-media-fallback"><span>04</span><small>Añade la captura en<br><b>assets/projects/agutin-service-system.webp</b></small></div>
+              <img src="assets/projects/agutin-service-system.webp" width="1600" height="884" alt="Captura del prototipo Agutín Service System en Figma" data-i18n-attr="alt:p4.alt" loading="lazy" decoding="async">
               <div class="project-number">04</div>
             </div>
             <div class="project-body">
-              <p class="project-label">UI / UX · FIGMA</p>
-              <h3>Agutín Service System</h3>
-              <p>Propuesta de web para una empresa ficticia, centrada en presentación, estructura y experiencia de usuario.</p>
-              <div class="tags"><span>Figma</span><span>UI</span><span>Prototyping</span></div>
-              <a class="project-link" href="https://www.figma.com/design/l4Bz49j3YlGAdX0wCzjvpt/Home--Agut%C3%ADn-Service-System?m=auto&t=zc3KtH6Rq1FZLDQy-6" target="_blank" rel="noreferrer">Ver diseño <span>↗</span></a>
+              <div>
+                <h3>Agutín Service System</h3>
+                <p class="project-label" data-i18n="p3.label">UI/UX en Figma</p>
+                <p data-i18n="p4.d">Propuesta de web para una empresa ficticia, centrada en presentación, estructura y experiencia de usuario.</p>
+                <div class="tags"><span>Figma</span><span>UI</span><span>Prototyping</span></div>
+              </div>
+              <a class="project-link" href="https://www.figma.com/design/l4Bz49j3YlGAdX0wCzjvpt/Home--Agut%C3%ADn-Service-System?m=auto&amp;t=zc3KtH6Rq1FZLDQy-6" target="_blank" rel="noreferrer" data-i18n="link.design">Ver diseño</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
+    <section class="section container posts" id="posts" aria-labelledby="posts-title">
+      <div class="section-heading section-heading--wide reveal">
+        <h2 id="posts-title" data-i18n-html="posts.title">Lo último que<br>he publicado.</h2>
+        <p class="section-intro" data-i18n="posts.intro">Mis publicaciones más recientes en LinkedIn.</p>
+      </div>
+      <div class="posts-grid reveal" id="posts-grid" aria-live="polite"></div>
+      <p class="posts-more reveal"><a class="project-link" href="https://www.linkedin.com/in/polserranoo/recent-activity/all/" target="_blank" rel="noreferrer" data-i18n="posts.more">Ver más en LinkedIn</a></p>
+    </section>
+
     <section class="section container skills" id="skills" aria-labelledby="skills-title">
       <div class="section-heading reveal">
-        <p class="section-index">04 / TECH STACK</p>
-        <h2 id="skills-title">Herramientas para<br><span>construir cosas.</span></h2>
+        <h2 id="skills-title" data-i18n-html="skills.title">Herramientas para<br>construir cosas.</h2>
       </div>
-      <div class="skills-grid reveal reveal--delay">
+      <div class="skills-grid reveal">
         <article class="skill-card">
-          <div class="skill-icon">⌘</div>
-          <p class="card-label">LENGUAJES</p>
-          <h3>Programming</h3>
+          <h3 data-i18n="skills.prog">Programación</h3>
           <div class="skill-tags"><span>Java</span><span>JavaScript</span><span>Python</span><span>PHP</span><span>SQL</span><span>HTML5</span><span>CSS3</span><span>Shell Script (Bash)</span><span>Liquid (Shopify)</span><span>Markdown</span></div>
         </article>
         <article class="skill-card">
-          <div class="skill-icon">↗</div>
-          <p class="card-label">HERRAMIENTAS</p>
-          <h3>Workflow</h3>
+          <h3 data-i18n="skills.tools">Herramientas</h3>
           <div class="skill-tags"><span>Git</span><span>GitHub</span><span>GitHub Desktop</span><span>VS Code</span><span>Android Studio</span><span>MySQL Workbench</span><span>Figma</span><span>Node.js</span><span>Remotion</span><span>VirtualBox</span><span>Shopify</span><span>GB Studio</span><span>Piskel</span><span>Arduino</span></div>
         </article>
-        <article class="skill-card skill-card--accent">
-          <div class="skill-icon">✦</div>
-          <p class="card-label">INTELIGENCIA ARTIFICIAL</p>
-          <h3>Herramientas de IA</h3>
+        <article class="skill-card">
+          <h3 data-i18n="skills.ai">Herramientas de IA</h3>
           <div class="skill-tags"><span>ChatGPT</span><span>Claude</span><span>Claude Code</span><span>Codex</span><span>Hermes</span><span>Higgsfield</span><span>ElevenLabs</span></div>
         </article>
         <article class="skill-card">
-          <div class="skill-icon">◌</div>
-          <p class="card-label">SISTEMAS</p>
-          <h3>Platforms</h3>
-          <div class="skill-tags"><span>Windows</span><span>Linux</span><span>Debian</span><span>Ubuntu</span><span>Android</span><span>Raspberry Pi</span><span>Redes</span><span>Soporte técnico</span><span>Mantenimiento de equipos</span><span>Servidores</span></div>
+          <h3 data-i18n="skills.sys">Sistemas</h3>
+          <div class="skill-tags"><span>Windows</span><span>Linux</span><span>Debian</span><span>Ubuntu</span><span>Android</span><span>Raspberry Pi</span><span data-i18n="t.networks">Redes</span><span data-i18n="t.support">Soporte técnico</span><span data-i18n="t.maint">Mantenimiento de equipos</span><span data-i18n="t.servers">Servidores</span></div>
         </article>
         <article class="skill-card skill-card--wide">
-          <div class="skill-icon">+</div>
-          <p class="card-label">EN PROGRESO</p>
-          <h3>DAM</h3>
-          <div class="skill-tags"><span>Java (POO)</span><span>Desarrollo de apps</span><span>Bases de datos (SQL)</span><span>Entornos de desarrollo</span><span>Lenguajes de marcas</span><span>Sistemas informáticos</span></div>
+          <h3 data-i18n="skills.dam">En progreso: DAM</h3>
+          <div class="skill-tags"><span data-i18n="t.java">Java (POO)</span><span data-i18n="t.apps">Desarrollo de apps</span><span data-i18n="t.db">Bases de datos (SQL)</span><span data-i18n="t.ide">Entornos de desarrollo</span><span data-i18n="t.markup">Lenguajes de marcas</span><span data-i18n="t.sysinfo">Sistemas informáticos</span></div>
         </article>
       </div>
     </section>
@@ -271,13 +261,12 @@
     <section class="section container values" aria-labelledby="values-title">
       <div class="values-panel reveal">
         <div>
-          <p class="section-index">05 / MI FORMA DE TRABAJAR</p>
-          <h2 id="values-title">Menos ruido.<br><span>Más producto.</span></h2>
+          <h2 id="values-title" data-i18n-html="values.title">Menos ruido.<br>Más producto.</h2>
         </div>
         <div class="values-list">
-          <div><span>01</span><strong>Aprender haciendo</strong><p>Me gusta entender la tecnología a través de proyectos reales.</p></div>
-          <div><span>02</span><strong>Resolver problemas</strong><p>Analizar, probar, corregir y volver a intentarlo forma parte del proceso.</p></div>
-          <div><span>03</span><strong>Cuidar los detalles</strong><p>Una buena solución también debe ser clara, usable y fácil de mantener.</p></div>
+          <div><strong data-i18n="v1.t">Aprender haciendo</strong><p data-i18n="v1.d">Me gusta entender la tecnología a través de proyectos reales.</p></div>
+          <div><strong data-i18n="v2.t">Resolver problemas</strong><p data-i18n="v2.d">Analizar, probar, corregir y volver a intentarlo forma parte del proceso.</p></div>
+          <div><strong data-i18n="v3.t">Cuidar los detalles</strong><p data-i18n="v3.d">Una buena solución también debe ser clara, usable y fácil de mantener.</p></div>
         </div>
       </div>
     </section>
@@ -285,15 +274,14 @@
     <section class="section container contact" id="contact" aria-labelledby="contact-title">
       <div class="contact-card reveal">
         <div class="contact-copy">
-          <p class="section-index">06 / CONTACTO</p>
-          <h2 id="contact-title">¿Hacemos algo<br><span>interesante?</span></h2>
-          <p>Estoy abierto a seguir aprendiendo, participar en proyectos y conocer nuevas oportunidades dentro de la informática y el desarrollo de software.</p>
-          <a class="email-link" href="mailto:aromi.serrano.pol@gmail.com">aromi.serrano.pol@gmail.com <span>↗</span></a>
+          <h2 id="contact-title" data-i18n-html="contact.title">¿Hacemos algo<br>interesante?</h2>
+          <p data-i18n="contact.p">Estoy abierto a seguir aprendiendo, participar en proyectos y conocer nuevas oportunidades dentro de la informática y el desarrollo de software.</p>
+          <a class="email-link" href="mailto:aromi.serrano.pol@gmail.com">aromi.serrano.pol@gmail.com</a>
         </div>
         <div class="contact-actions">
-          <a href="https://github.com/polserrano" target="_blank" rel="noreferrer"><span>GitHub</span><span>↗</span></a>
-          <a href="https://www.linkedin.com/in/polserranoo/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span>↗</span></a>
-          <button type="button" id="copy-email"><span>Copiar email</span><span>⧉</span></button>
+          <a class="btn btn--row" href="https://github.com/polserrano" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn btn--row" href="https://www.linkedin.com/in/polserranoo/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <button class="btn btn--row" type="button" id="copy-email" data-i18n="contact.copy">Copiar email</button>
         </div>
       </div>
     </section>
@@ -303,8 +291,9 @@
     <span>© <span id="year"></span> Pol Serrano Aromí</span>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">Email copiado</div>
+  <div class="toast" id="toast" role="status" aria-live="polite" data-i18n="toast">Email copiado</div>
 
-  <script src="script.js"></script>
+  <script src="i18n.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
